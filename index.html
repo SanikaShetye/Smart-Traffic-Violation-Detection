@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Traffic Violation Detection</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    img {
+      max-width: 100%;
+      border: 2px solid #ccc;
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    h1, h2 {
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Traffic Violation Detection</h1>
+
+    <!-- 🔴 Live Stream -->
+    <h2>Live Video Stream</h2>
+    <img src="/video_feed" alt="Live Stream" width="640" height="480" />
+
+    <!-- 📤 Image Upload -->
+    <h2>Upload Image for Detection</h2>
+    <form id="uploadForm" enctype="multipart/form-data">
+      <input type="file" id="imageInput" name="image" accept="image/*" required>
+      <button type="submit">Upload Image</button>
+    </form>
+
+    <!-- ✅ Detection Results -->
+    <div id="resultSection" class="hidden">
+      <h2>Detection Results</h2>
+      <p><strong>License Plate Boxes:</strong></p>
+      <div id="licensePlateResult"></div>
+
+      <p><strong>Violation Boxes:</strong></p>
+      <div id="violationResult"></div>
+    </div>
+
+    <!-- ❌ Error -->
+    <div id="errorMessage" class="hidden">
+      <p style="color: red;">There was an error processing the image. Please try again.</p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
